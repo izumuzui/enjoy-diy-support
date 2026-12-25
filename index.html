@@ -1,8 +1,662 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ja">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="refresh" content="0; url=support.html">
-<title>Enjoy DIY!</title>
-<p><a href="support.html">Enjoy DIY! のサポートへ</a></p>
+<script>document.documentElement.classList.add("js")</script>
+<title>Enjoy DIY! ぴったりの家具を、自分で作る。</title>
+<meta name="description" content="置きたい場所を測って、その寸法から家具を設計。木取り図（板の切り方）まで出せるiPhoneアプリ「Enjoy DIY!」。App Storeは公開準備中です。">
+<link rel="canonical" href="https://izumuzui.github.io/enjoy-diy-support/">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Enjoy DIY!">
+<meta property="og:title" content="ぴったりの家具を、自分で作る。">
+<meta property="og:description" content="置きたい場所を測って、その寸法から家具を設計。木取り図まで出せるiPhoneアプリ。公開準備中です。">
+<meta property="og:url" content="https://izumuzui.github.io/enjoy-diy-support/">
+<meta property="og:image" content="https://izumuzui.github.io/enjoy-diy-support/icon.png">
+<meta name="twitter:card" content="summary">
+<meta name="claude:search" content="家具DIYアプリ「Enjoy DIY!」の紹介ページ。置きたい場所にぴったりの家具を、自分で設計して作れることを、棚・テレビ台・机・食器棚の例と実際のアプリの画面で説明します。寸法が変わっても数字を直すだけで済むこと、木取り図と買う板の枚数まで出ることも紹介します。明るい灰色の地に白と黒のランディングページで、App Storeは公開準備中です。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&family=Noto+Sans+JP:wght@400;500;700&family=Zen+Kaku+Gothic+New:wght@700;900&display=swap" rel="stylesheet">
+<style>
+/* Hallmark · genre: editorial · macrostructure: Map / Diagram (kept) · theme: the app's own (lib/src/theme.dart) · axes: light / geometric-sans / yellow · enrichment: real app screens · nav: N9 · footer: Ft2
+ * pre-emit critique: P5 H4 E4 S5 R5 V3 */
+:root{
+  color-scheme:light;
+  --ground:#f4f3f0;--panel:#cdccc8;--ink:#161616;--muted:#565552;--white:#ffffff;--yellow:#ffc62e;--cut:#ff6a1a;
+  --rule:#cdccc8;--on-ink:#f4f3f0;--on-ink-muted:#cdccc8;
+  --font-display:"Zen Kaku Gothic New","Hiragino Sans",sans-serif;
+  --font-body:"Noto Sans JP","Hiragino Sans",sans-serif;
+  --space-md:16px;--space-lg:24px;--space-xl:40px;--space-2xl:64px;--space-3xl:clamp(56px,8vw,112px);
+  --ease-out:cubic-bezier(0.16,1,0.3,1);--dur:180ms;
+}
+*{box-sizing:border-box;min-width:0}
+html,body{overflow-x:clip}
+body{margin:0;color:var(--ink);background:var(--ground);font:16px/1.75 var(--font-body)}
+.band{padding-block:var(--space-3xl);padding-inline:max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+h1,h2,h3{font-family:var(--font-display);font-weight:900;line-height:1.15;margin:0;overflow-wrap:anywhere}
+h1{font-size:clamp(36px,5.4vw,64px);letter-spacing:-0.01em}
+h2{font-size:max(min(28px,7.2vw),min(4vw,44px))}
+h3{font-size:20px}
+p,figure{margin:0}
+p,li,dd{text-wrap:pretty}
+img{display:block;width:100%;height:auto}
+ul,ol{list-style:none;margin:0;padding:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+
+header{display:flex;justify-content:space-between;align-items:center;gap:var(--space-md);padding:var(--space-md) max(5vw,16px)}
+header>*{flex:none}
+.mark{font-family:var(--font-display);font-weight:900;font-size:22px;letter-spacing:-0.01em;text-decoration:none;display:flex;align-items:center;gap:12px;white-space:nowrap}
+.mark img{width:44px}
+.chip{white-space:nowrap;text-decoration:none;font-weight:700;font-size:15px;padding:0 20px;min-height:44px;display:inline-flex;align-items:center;border-radius:999px;background:var(--ink);color:var(--white);transition:background var(--dur) var(--ease-out)}
+.chip:hover{background:var(--muted)}
+.chip:active{transform:translateY(1px)}
+
+.hero{padding-top:var(--space-xl)}
+.hero .wrap{display:grid;gap:var(--space-xl);align-items:center}
+.lead{font-size:clamp(16px,1.6vw,18px);max-width:34em;margin-top:var(--space-lg)}
+.facts{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:var(--space-lg);font-size:15px;font-weight:700}
+.story{width:100%;max-width:max(420px,calc((100svh - 230px)*1.09));margin-inline:auto}
+.stage{position:relative;aspect-ratio:393/360;background:var(--panel);container-type:inline-size}
+.stage svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.stage text{font-family:var(--font-body);font-weight:700}
+.tag{position:absolute;background:var(--ground);line-height:1;white-space:nowrap}
+.size{left:0;top:0;padding:0 3.2cqw 2.4cqw 0;font:700 clamp(26px,7.4cqw,50px)/1 "DIN Condensed","Barlow Condensed",var(--font-display)}
+.size.count{font-size:clamp(22px,6.3cqw,43px);line-height:clamp(26px,7.4cqw,50px)}
+.state{right:0;bottom:0;padding:2.6cqw 4cqw;font:900 clamp(20px,5.6cqw,36px)/1.1 var(--font-display);background:var(--white)}
+.state.done{background:var(--ink);color:var(--white)}
+.play{position:absolute;left:12px;bottom:12px;width:48px;height:48px;padding:0;border:0;border-radius:50%;background:var(--white);color:var(--ink);cursor:pointer;display:grid;place-items:center;transition:background var(--dur) var(--ease-out)}
+.play[hidden]{display:none}
+.play:hover{background:var(--ground)}
+.play:active,.parts button:active{transform:translateY(1px)}
+.play svg{position:static;width:22px;height:22px}
+/* Room for the button under the figures, which do not shrink with it. */
+@media(max-width:40rem){.stage{aspect-ratio:393/408}.play{left:8px;bottom:8px}}
+.parts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
+.parts button{width:100%;min-height:48px;padding:0 0 4px;border:0;background:none;color:var(--ink);font:700 clamp(13px,1.2vw,15px)/1.4 var(--font-body);text-align:left;word-break:auto-phrase;cursor:pointer}
+.parts i{display:block;height:4px;margin-bottom:10px;background:var(--panel)}
+.parts i::before{content:"";display:block;height:100%;background:var(--ink);transform:scaleX(var(--k,1));transform-origin:0 0}
+html:not(.js) .play,html:not(.js) .parts{display:none}
+@media(min-width:60rem){h1{font-size:min(3.9vw,54px)}.hero .wrap{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}}
+
+.two{display:grid;gap:var(--space-xl);align-items:center}
+.two .text p,.after p{margin-top:var(--space-md);max-width:34em}
+.two .shot{width:100%;max-width:360px}
+.size-shot{border:1px solid var(--rule)}
+.points{margin-top:var(--space-lg)}
+.points li{padding:14px 0;border-top:1px solid var(--rule);max-width:36em}
+.points b{display:block;font-size:17px}
+@media(min-width:48rem){.two{grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:clamp(40px,5vw,64px)}}
+
+.makes{background:var(--panel)}
+.makes .sub{margin-top:var(--space-md);max-width:38em}
+.makes ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-xl) 16px;margin-top:var(--space-xl)}
+.makes h3{margin-top:14px}
+.makes li p{margin-top:4px;font-size:15px}
+.makes .mm{font:700 clamp(19px,2vw,24px)/1.2 "DIN Condensed","Barlow Condensed",var(--font-display);margin-top:6px}
+@media(min-width:60rem){.makes ul{grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--space-lg)}}
+
+.easy{background:var(--ink);color:var(--on-ink)}
+.easy .sub,.easy .note{color:var(--on-ink-muted)}
+.easy .sub{margin-top:var(--space-md);max-width:38em}
+.easy ol{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-lg) 12px;margin-top:var(--space-xl)}
+.easy h3{margin-top:14px;font-size:clamp(16px,1.7vw,20px)}
+.easy .note{font-size:14px;margin-top:var(--space-lg);max-width:44em}
+@media(min-width:48rem){.easy ol{grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--space-lg)}}
+
+.basics .top{display:grid;gap:var(--space-xl);align-items:center}
+.basics .top p{margin-top:var(--space-md);max-width:34em}
+.basics .cols{display:grid;gap:var(--space-xl) var(--space-lg);margin-top:var(--space-xl)}
+.basics h3{padding-bottom:12px;border-bottom:2px solid var(--ink)}
+.basics .cols li{padding:11px 0;border-bottom:1px solid var(--rule)}
+@media(min-width:48rem){.basics .top{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(min-width:60rem){.basics .cols{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+.change{background:var(--ink);color:var(--on-ink)}
+.change .sub{color:var(--on-ink-muted);margin-top:var(--space-md);max-width:36em}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:var(--space-xl)}
+.pair figcaption{font:700 clamp(26px,5vw,48px)/1 "DIN Condensed","Barlow Condensed",var(--font-display);margin-bottom:12px}
+.pair small{display:block;font:500 14px/1.5 var(--font-body);color:var(--on-ink-muted);margin-bottom:4px}
+.auto{margin-top:var(--space-xl)}
+.auto strong{display:block;font:900 clamp(22px,2.4vw,32px)/1.3 var(--font-display)}
+.auto table{width:100%;border-collapse:collapse;margin-top:var(--space-lg)}
+.auto th,.auto td{text-align:left;padding:12px 8px 12px 0;border-top:1px solid var(--muted);font-weight:500}
+.auto td{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.auto td:last-child{font-weight:700;color:var(--yellow)}
+.auto .note{font-size:14px;color:var(--on-ink-muted);margin-top:var(--space-md)}
+@media(min-width:60rem){.change .body{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:var(--space-2xl);align-items:center}}
+
+.shop{background:var(--panel)}
+.shop .pics{display:grid;gap:var(--space-lg);margin-top:var(--space-xl)}
+.shop h3,.after h3{margin-top:20px}
+.shop .pics p{margin-top:8px;max-width:34em}
+.shop .sheet{background:var(--white)}
+@media(min-width:48rem){.shop .pics{grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:var(--space-2xl)}}
+
+.sure dl{margin:var(--space-xl) 0 0;border-top:2px solid var(--ink)}
+.sure .row{display:grid;gap:4px 32px;padding:20px 0;border-bottom:1px solid var(--rule)}
+.sure dt{font-family:var(--font-display);font-weight:900;font-size:18px}
+.sure dd{margin:0;color:var(--muted)}
+b{font-weight:700}
+@media(min-width:48rem){.sure .row{grid-template-columns:minmax(0,2fr) minmax(0,3fr)}}
+
+.after{background:var(--ink);color:var(--on-ink)}
+.after p{color:var(--on-ink-muted)}
+.after ul{display:grid;gap:var(--space-xl) var(--space-lg);margin-top:var(--space-xl)}
+.after ul p{margin-top:8px}
+.after img{max-width:420px}
+@media(min-width:36rem){.after ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.screen{background:var(--panel)}
+.screen .wrap{display:grid;gap:var(--space-xl);align-items:center}
+.screen img{max-width:340px}
+.screen figcaption{font-size:14px;margin-top:12px}
+.screen .points li{border-color:var(--muted)}
+@media(min-width:48rem){.screen .wrap{grid-template-columns:minmax(0,clamp(280px,30vw,340px)) minmax(0,1fr);gap:clamp(40px,5vw,64px)}}
+
+.limits .cols{display:grid;gap:0 var(--space-xl);margin-top:var(--space-xl);border-top:2px solid var(--ink)}
+.limits li{color:var(--muted);padding:12px 0;border-bottom:1px solid var(--rule)}
+@media(min-width:48rem){.limits .cols{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.release{background:var(--ink);color:var(--on-ink)}
+.release p{color:var(--on-ink-muted);margin-top:var(--space-md);max-width:34em;font-size:17px}
+.release .status{display:inline-block;margin-top:var(--space-xl);padding:12px 20px;background:var(--white);color:var(--ink);font:900 18px/1.2 var(--font-display);white-space:nowrap}
+
+footer{padding:var(--space-lg) max(5vw,16px);font-size:14px;color:var(--muted);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 24px}
+footer nav{display:flex;gap:20px}
+footer a{display:inline-flex;align-items:center;min-height:44px;color:inherit;text-underline-offset:3px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header>
+  <a class="mark" href="#top"><img src="icon.png" width="88" height="88" alt="">Enjoy DIY!</a>
+  <a class="chip" href="#release">公開準備中</a>
+</header>
+
+<main id="top">
+<section class="band hero">
+  <div class="wrap">
+    <div>
+      <h1>ぴったりの家具を、<br>自分で作る。</h1>
+      <p class="lead">置きたい場所を測って、その寸法から始める。シンプルな棚も、引き出しや扉の付いた収納も、iPhoneで設計して、木取り図（板の切り方）まで出せます。あとで寸法が変わっても、直すのは数字だけです。</p>
+      <ul class="facts">
+        <li>ログイン不要</li>
+        <li>広告・追跡なし</li>
+        <li>データは端末内に保存</li>
+      </ul>
+    </div>
+    <div class="story" id="story">
+      <div class="stage">
+        <svg viewBox="0 112 393 360" preserveAspectRatio="xMidYMin meet" role="img" aria-label="幅1200・奥行380・高さ800の、仕切りと引き出しのある収納が、線の図から4枚の板の切り方になり、組み上がって木の家具になるまで。">
+          <defs><clipPath id="grain"><rect x="-20" y="100" width="433" height="400"/></clipPath></defs>
+          <g id="lines"></g>
+          <g id="wood" clip-path="url(#grain)">
+            <image href="piece.webp" y="112" width="393" height="360"/>
+          </g>
+        </svg>
+        <span class="tag size" id="size">W1200 × D380 × H800</span>
+        <span class="tag state done" id="state">完成</span>
+        <button class="play" id="play" type="button"></button>
+      </div>
+      <div class="parts" id="parts">
+        <button type="button"><i></i>大きさを決める</button>
+        <button type="button"><i></i>板の切り方が出る</button>
+        <button type="button"><i></i>順に組み立てる</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band makes" aria-labelledby="makes-h">
+  <div class="wrap">
+    <h2 id="makes-h">シンプルな棚も、<br>引き出し付きの収納も。</h2>
+    <p class="sub">どれもアプリで設計した例です。箱から始めて、仕切り・棚板・引き出し・扉を足していきます。</p>
+    <ul>
+      <li><img src="make-shelf.jpg" width="706" height="504" loading="lazy" alt="棚板が2枚ある木の棚。"><h3>3段の棚</h3><p class="mm">W800 × D300 × H900</p><p>板7枚。棚板2枚と背板</p></li>
+      <li><img src="make-tv.jpg" width="706" height="504" loading="lazy" alt="左右に引き出しが2段ずつあり、中央が空いた木のテレビ台。"><h3>テレビ台</h3><p class="mm">W1500 × D400 × H450</p><p>板29枚。仕切りと、左右に引き出し</p></li>
+      <li><img src="make-desk.jpg" width="706" height="504" loading="lazy" alt="右側に引き出しが3段ある木の机。"><h3>机</h3><p class="mm">W1200 × D600 × H720</p><p>板23枚。右に引き出し3段</p></li>
+      <li><img src="make-cup.jpg" width="706" height="504" loading="lazy" alt="上に扉、中ほどに引き出しがある背の高い木の食器棚。"><h3>食器棚</h3><p class="mm">W900 × D418 × H1700</p><p>板21枚。扉と引き出しと棚板</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="band fit" aria-labelledby="fit-h">
+  <div class="wrap two">
+    <img class="shot size-shot" src="fit-new.jpg" width="786" height="470" loading="lazy" alt="外寸の入力欄。幅460・奥行300・高さ1200が入っている。">
+    <div class="text">
+      <h2 id="fit-h">売っている家具だと、<br>あと少し合わない。</h2>
+      <p>冷蔵庫の横のすき間、テレビの下、押入れの中。置きたい場所を測って、その数字を入れてください。外側の大きさが決まれば、中の板の寸法はアプリが合わせます。</p>
+      <ul class="points">
+        <li><b>板の寸法を、自分で計算しなくていい</b>板の厚みを引いた長さや、背板の分だけ浅くなる奥行は、アプリが出します。</li>
+        <li><b>箱から始めて、好きな形へ</b>棚・キャビネット・引き出しのひな形があります。仕切りや扉はあとから足せます。空の枠からも作れます。</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="band easy" aria-labelledby="easy-h">
+  <div class="wrap">
+    <h2 id="easy-h">まずは3段の棚。<br>木取り図まで4タップ。</h2>
+    <p class="sub">棚とキャビネットは、組み上がった形から始まります。図面を引いたことがなくても、板の切り方まで進めます。</p>
+    <ol>
+      <li><img src="tap-0.jpg" width="560" height="1090" loading="lazy" alt="ホーム画面。下に「家具をつくる」ボタンがある。"><h3>「家具をつくる」</h3></li>
+      <li><img src="tap-1.jpg" width="560" height="1090" loading="lazy" alt="新しく作る画面。棚が選ばれている。"><h3>「棚」を選んで、「作る」</h3></li>
+      <li><img src="tap-2.jpg" width="560" height="1090" loading="lazy" alt="設計画面。3段の棚ができている。"><h3>「木取りへ」</h3></li>
+      <li><img src="tap-3.jpg" width="560" height="1090" loading="lazy" alt="木取り画面。1枚の板に部材が並び、切る順番の番号が付いている。"><h3>木取り図ができる</h3></li>
+    </ol>
+    <p class="note">最初に入っている寸法（幅800・奥行300・高さ900mm）のまま進んだときの回数です。寸法や材料を変えるときは、その分の入力が加わります。</p>
+  </div>
+</section>
+
+<section class="band place" aria-labelledby="place-h">
+  <div class="wrap two">
+    <img class="shot" src="place.jpg" width="786" height="1400" loading="lazy" alt="区画に引き出しを置く画面。個数や段数を選ぶと、レールと箱と前板の寸法が出ている。">
+    <div class="text">
+      <h2 id="place-h">慣れたら、<br>引き出しも扉も。</h2>
+      <p>むずかしいのは、引き出しの箱の寸法や、レールのすき間の計算です。そこはアプリに任せて、どこに何段ほしいかを選んでください。</p>
+      <ul class="points">
+        <li><b>置く場所の大きさに、ぴったり入る</b>引き出しは前板・側板・底板まで、扉は枚数と丁番の数まで、まとめて決まります。</li>
+        <li><b>無理のある大きさは、先に教えてくれる</b>幅が広くて底がたわみやすい引き出しなどは、置く前に注意が出ます。</li>
+        <li><b>板を1枚ずつ、好きな場所へ</b>ひな形にない形は、自由設計で。机のように底板のない形も、板を置いて設計できます。</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="band change" aria-labelledby="change-h">
+  <div class="wrap">
+    <h2 id="change-h">「やっぱり、幅が違った」<br>直すのは、数字ひとつ。</h2>
+    <p class="sub">仕切りや引き出しを入れた後でも、はじめから描き直す必要はありません。中の板も一緒に、新しい大きさへ合わせます。板を切る前なら、何度でも変えられます。</p>
+    <div class="body">
+      <div class="pair">
+        <figure><figcaption><small>はじめの設計</small>幅 900</figcaption><img src="fit-900.jpg" width="786" height="1050" loading="lazy" alt="幅900・高さ1200の棚の正面図。上の段に仕切り、下の段に引き出しが2つある。"></figure>
+        <figure><figcaption><small>幅だけ変えたあと</small>幅 760</figcaption><img src="fit-760.jpg" width="786" height="1050" loading="lazy" alt="同じ棚の幅を760にした正面図。仕切りは中央のまま、引き出しも新しい幅に収まっている。"></figure>
+      </div>
+      <div class="auto">
+        <strong>板19枚のうち12枚の寸法が、<br>まとめて直りました。</strong>
+        <table>
+          <tr><th scope="row">棚板の長さ</th><td>876</td><td>→ 736</td></tr>
+          <tr><th scope="row">引き出しの前板</th><td>872</td><td>→ 732</td></tr>
+          <tr><th scope="row">背板の幅</th><td>876</td><td>→ 736</td></tr>
+        </table>
+        <p class="note">この家具の幅を、実際にアプリで変えた結果です（単位mm）。木取り図も新しい寸法で出し直します。引き出しなどが入らない大きさになったときは、切る前に知らせます。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band shop" aria-labelledby="shop-h">
+  <div class="wrap">
+    <h2 id="shop-h">何を何枚、どう切るか。<br>売り場で悩まない。</h2>
+    <div class="pics">
+      <div>
+        <img src="step-cut.jpg" width="786" height="984" loading="lazy" alt="木取り画面。買う板の中に部材が並び、切る順番の番号が付いている。">
+        <h3>買う枚数と、切る順番がわかる</h3>
+        <p>板の枚数が少なく済む並べ方を優先して、切る順に番号を付けます。1×4や2×4材なら、どの長さを何本買うかが出ます。</p>
+      </div>
+      <div>
+        <img class="sheet" src="sheet.jpg" width="1100" height="885" loading="lazy" alt="A4のカット表。買うものと、切り出す板の長さ・幅・厚さの一覧が載っている。">
+        <h3>A4のカット表にして、持っていける</h3>
+        <p>印刷しても、スマホで見せても。カットを頼むときに、板の寸法を手で書き写さずに済みます。切ってもらえる寸法や料金は、店で確かめてください。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band sure" aria-labelledby="sure-h">
+  <div class="wrap">
+    <h2 id="sure-h">切ってからの<br>「合わない」を減らす。</h2>
+    <dl>
+      <div class="row"><dt>数ミリずつ足りなくならない</dt><dd>のこぎりの刃で減る分（切りしろ）を、はじめから見込んで板を並べます。</dd></div>
+      <div class="row"><dt>板がぶつかる前に気づける</dt><dd>重なった板や外枠からはみ出した板は、設計中に赤く出ます。</dd></div>
+      <div class="row"><dt>買った板から取れない、を防ぐ</dt><dd>大きすぎて材料に収まらない部材は、買いに行く前にわかります。</dd></div>
+      <div class="row"><dt>いくらかかりそうか、先に見える</dt><dd>板の枚数から材料費の目安を出します。実際の売価や在庫ではなく、参考の金額です。</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="band after" aria-labelledby="after-h">
+  <div class="wrap">
+    <h2 id="after-h">今日はここまで、<br>ができる。</h2>
+    <ul>
+      <li>
+        <img src="step-build.jpg" width="786" height="984" loading="lazy" alt="制作画面。6枚のうち3枚の板にチェックが付いている。">
+        <h3>次の休みに、続きから</h3>
+        <p>切った板にチェックを付けておけば、間が空いても、どこまで進んだかがひと目でわかります。</p>
+      </li>
+      <li>
+        <img src="step-done.jpg" width="786" height="984" loading="lazy" alt="完成画面。木の色になったキャビネットと、材料の参考費用。">
+        <h3>できあがった後も、役に立つ</h3>
+        <p>写真と寸法が残ります。板を足したくなったら、完成した家具をもとに改造の設計を始められます。</p>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section class="band basics" aria-labelledby="basics-h">
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <h2 id="basics-h">必要な機能は、<br>ひととおり。</h2>
+        <p>設計して、切って、組み立てて、残す。家具づくりに使う機能が、この1本に入っています。</p>
+      </div>
+      <img src="view-3d.jpg" width="786" height="640" loading="lazy" alt="3D表示の画面。仕切りと引き出しのある棚を斜めから見ている。">
+    </div>
+    <div class="cols">
+      <div>
+        <h3>設計</h3>
+        <ul>
+          <li>棚・キャビネット・引き出しのひな形と、自由設計</li>
+          <li>棚板・仕切り・引き出し・扉をあとから追加</li>
+          <li>正面・側面・背面・上面と、3Dでの確認</li>
+          <li>引き出しのレールと扉の丁番の種類・数</li>
+          <li>「元に戻す」と「やり直す」</li>
+        </ul>
+      </div>
+      <div>
+        <h3>木取り</h3>
+        <ul>
+          <li>木取り図の自動作成と、切る順番</li>
+          <li>切りしろと木目の向き</li>
+          <li>コンパネ・シナベニヤ・MDF・OSB・パイン集成材</li>
+          <li>1×4・1×6・1×8・1×10・2×4材</li>
+          <li>材料費の目安と、A4のPDFのカット表</li>
+        </ul>
+      </div>
+      <div>
+        <h3>制作と記録</h3>
+        <ul>
+          <li>切り出す板のチェックリスト</li>
+          <li>メモと完成写真</li>
+          <li>完成した家具の改造と、版ごとの記録</li>
+          <li>端末の中への自動保存</li>
+          <li>アプリの中で読める使い方</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band screen" aria-labelledby="screen-h">
+  <div class="wrap">
+    <figure>
+      <img src="home.jpg" width="786" height="1704" loading="lazy" alt="Enjoy DIY! のホーム画面。家具ごとの絵に外寸・日付・状態が付いて並んでいる。">
+      <figcaption>ホーム画面（開発中のビルド・見本の家具）</figcaption>
+    </figure>
+    <div>
+      <h2 id="screen-h">はじめての1台から、<br>気楽に。</h2>
+      <ul class="points">
+        <li><b>読んで覚えなくていい</b>はじめて開いたときは、見本を1つ作りながら使い方がわかります。</li>
+        <li><b>思いついたら、すぐ始められる</b>会員登録はありません。広告も出ません。</li>
+        <li><b>保存を忘れない</b>設計も写真も、自動で端末の中に残ります。外へは送りません。</li>
+        <li><b>作った家具が、絵で並ぶ</b>完成すると、線の図が木の絵に変わります。</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="band limits" aria-labelledby="lim-h">
+  <div class="wrap">
+    <h2 id="lim-h">先に知ってほしいこと。</h2>
+    <ul class="cols">
+      <li><b>耐荷重・接合強度・転倒防止</b>の判定はしません。テレビ台や机のように重さがかかる家具、背の高い家具は、固定の方法も含めて別に確かめてください。</li>
+      <li>材料費の目安に、<b>金具・塗料・カット代</b>は入りません。</li>
+      <li><b>クラウド同期</b>と、データのバックアップの書き出しは、今はありません。</li>
+      <li>木材の<b>実際の厚さ</b>は、表示と少し違うことがあります。切る前に測ってください。</li>
+    </ul>
+  </div>
+</section>
+
+<section class="band release" id="release" aria-labelledby="rel-h">
+  <div class="wrap">
+    <h2 id="rel-h">iPhone向けに、<br>公開の準備をしています。</h2>
+    <p>App Storeでの公開日・価格は決まりしだい、このページでお知らせします。</p>
+    <span class="status">App Store 公開準備中</span>
+  </div>
+</section>
+</main>
+
+<footer><span>© 2026 Enjoy DIY!</span><nav aria-label="サポート"><a href="https://izumuzui.github.io/enjoy-diy-support/support.html">サポート</a><a href="https://izumuzui.github.io/enjoy-diy-support/privacy.html">プライバシー</a></nav></footer>
+<script>
+// The first picture: one piece goes from its drawing to the boards to cut, and
+// is put together in wood. Without this script the finished piece stands there.
+{
+  const $ = (id) => document.getElementById(id);
+  const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+  const mix = (a, b, k) => a + (b - a) * k;
+  const seg = (x, a, b) => clamp((x - a) / (b - a));
+  const bezier = (a, b, c, d) => (x) => {
+    if (x <= 0) return 0;
+    if (x >= 1) return 1;
+    let l = 0, h = 1, t = x;
+    for (let i = 0; i < 18; i++) {
+      const v = 3 * a * t * (1 - t) ** 2 + 3 * c * t * t * (1 - t) + t ** 3;
+      if (v < x) l = t; else h = t;
+      t = (l + h) / 2;
+    }
+    return 3 * b * t * (1 - t) ** 2 + 3 * d * t * t * (1 - t) + t ** 3;
+  };
+  const out = bezier(.23, 1, .32, 1), move = bezier(.45, 0, .15, 1);
+  const still = matchMedia('(prefers-reduced-motion:reduce)');
+  const css = getComputedStyle(document.documentElement);
+  const INK = css.getPropertyValue('--ink').trim(), CUT = css.getPropertyValue('--cut').trim();
+
+  // The boards in millimetres [x0, y0, z0, x1, y1, z1], A1 first, and the
+  // order to draw them in, from the back to the front. The boards, where they
+  // lie and the cuts are what the app gives for this piece.
+  const BOARDS = [
+    [0, 0, 0, 18, 800, 380], [1182, 0, 0, 1200, 800, 380], [18, 0, 0, 1182, 18, 380],
+    [18, 782, 0, 1182, 800, 380], [18, 391, 0, 1182, 409, 376], [18, 18, 376, 1182, 782, 380],
+    [394, 18, 0, 412, 391, 376], [788, 18, 0, 806, 391, 376], [591, 409, 0, 609, 782, 376],
+    [609, 586.5, 0, 1182, 604.5, 376], [611, 411, 0, 1180, 584.5, 18], [621.7, 415, 18, 639.7, 577.5, 368],
+    [1151.3, 415, 18, 1169.3, 577.5, 368], [621.7, 577.5, 18, 1169.3, 581.5, 368], [639.7, 415, 350, 1151.3, 577.5, 368],
+    [611, 606.5, 0, 1180, 780, 18], [621.7, 610.5, 18, 639.7, 773, 368], [1151.3, 610.5, 18, 1169.3, 773, 368],
+    [621.7, 773, 18, 1169.3, 777, 368], [639.7, 610.5, 350, 1151.3, 773, 368],
+  ];
+  const DRAW = [1, 3, 5, 18, 17, 19, 16, 15, 9, 13, 12, 14, 11, 10, 8, 4, 6, 7, 2, 0];
+  // The last ten are the two drawers: they come in from the front.
+  const away = BOARDS.map((b, i) => i > 9 ? [0, 0, -900]
+    : [(b[0] + b[3]) / 2 - 600, (b[1] + b[4]) / 2 - 400, (b[2] + b[5]) / 2 - 190]);
+
+  // Seen from where the app's picture of a finished piece is seen from.
+  const camera = (() => {
+    const c = Math.cos(.47), n = Math.sin(.47), d = Math.cos(.27), q = Math.sin(.27);
+    const right = [c, 0, -n], down = [-n * q, d, -c * q], into = [n * d, q, c * d];
+    const far = Math.hypot(1200, 800, 380) / 2 * 5.2;
+    const dot = (v, a) => v[0] * a[0] + v[1] * a[1] + v[2] * a[2];
+    const raw = (v) => { const w = 1 + dot(into, v) / far; return [dot(right, v) / w, dot(down, v) / w]; };
+    const corners = [...Array(8).keys()].map((i) => raw([i & 1 ? 600 : -600, i & 2 ? 400 : -400, i & 4 ? 190 : -190]));
+    const xs = corners.map((p) => p[0]), ys = corners.map((p) => p[1]);
+    const l = Math.min(...xs), r = Math.max(...xs), t = Math.min(...ys), b = Math.max(...ys);
+    const s = Math.min(309 / (r - l), 270.72 / (b - t)), cx = 196.5 - (l + r) / 2 * s, cy = 405.72 - b * s;
+    return (x, y, z) => { const p = raw([x - 600, y - 400, z - 190]); return [cx + p[0] * s, cy + p[1] * s]; };
+  })();
+
+  // Where each board lies on the 4 sheets to buy (910 x 1820): [sheet, x, y,
+  // the board's side that runs across, the one that runs down].
+  const S = 0.09423, SHEETS = [13.0, 106.7, 200.5, 294.2], THICK = [18, 18, 18, 4], TOP = 200;
+  const LIES = [
+    [0, 0, 0, 2, 1], [0, 383, 0, 2, 1], [1, 0, 0, 2, 0], [1, 383, 0, 2, 0], [2, 0, 0, 2, 0],
+    [3, 0, 0, 1, 0], [0, 0, 803, 1, 2], [0, 376, 803, 1, 2], [1, 0, 1167, 1, 2], [2, 0, 1167, 2, 0],
+    [0, 176.5, 1182, 1, 0], [1, 376, 1167, 1, 2], [1, 541.5, 1167, 1, 2], [3, 0, 1167, 2, 0], [0, 353, 1182, 1, 0],
+    [0, 0, 1182, 1, 0], [1, 707, 1167, 1, 2], [0, 684, 1182, 1, 2], [3, 353, 1167, 2, 0], [0, 518.5, 1182, 1, 0],
+  ];
+  const flat = (i, p) => {
+    const [s, x, y, u, v] = LIES[i], b = BOARDS[i];
+    return [s, x + p[u] * (b[u + 3] - b[u]), y + p[v] * (b[v + 3] - b[v])];
+  };
+  const onSheet = ([s, u, v]) => [SHEETS[s] + u * S, TOP + v * S];
+  // [sheet, x0, y0, x1, y1, across, number on its sheet]
+  const CUTS = [
+    [0, 0, 800, 910, 800, 1, 1], [0, 380, 0, 380, 800, 0, 2], [0, 763, 0, 763, 800, 0, 3],
+    [0, 0, 1179, 910, 1179, 1, 4], [0, 373, 803, 373, 1179, 0, 5], [0, 749, 803, 749, 1179, 0, 6],
+    [0, 0, 1751, 910, 1751, 1, 7], [0, 173.5, 1182, 173.5, 1751, 0, 8], [0, 350, 1182, 350, 1751, 0, 9],
+    [0, 353, 1693.6, 910, 1693.6, 1, 10], [0, 515.5, 1182, 515.5, 1693.6, 0, 11], [0, 681, 1182, 681, 1693.6, 0, 12],
+    [0, 684, 1532, 910, 1532, 1, 13], [0, 846.5, 1182, 846.5, 1532, 0, 14], [1, 0, 1164, 910, 1164, 1, 1],
+    [1, 380, 0, 380, 1164, 0, 2], [1, 763, 0, 763, 1164, 0, 3], [1, 0, 1543, 910, 1543, 1, 4],
+    [1, 373, 1167, 373, 1543, 0, 5], [1, 376, 1517, 910, 1517, 1, 6], [1, 538.5, 1167, 538.5, 1517, 0, 7],
+    [1, 704, 1167, 704, 1517, 0, 8], [1, 869.5, 1167, 869.5, 1517, 0, 9], [2, 376, 0, 376, 1820, 0, 1],
+    [2, 0, 1164, 376, 1164, 1, 2], [2, 0, 1740, 376, 1740, 1, 3], [3, 0, 1164, 910, 1164, 1, 1],
+    [3, 764, 0, 764, 1164, 0, 2], [3, 0, 1714.6, 910, 1714.6, 1, 3], [3, 350, 1167, 350, 1714.6, 0, 4],
+    [3, 703, 1167, 703, 1714.6, 0, 5],
+  ];
+  const at = (p) => p.map((n) => n.toFixed(1)).join();
+  const BUILD = [1, 3, 5, 9, 8, 4, 6, 7, 2, 0, 18, 17, 16, 19, 15, 13, 12, 11, 14, 10];
+
+  // A drawer opens and shuts as one: it goes by its last board, the front.
+  const turn = (i) => BUILD.indexOf(i > 14 ? 15 : i > 9 ? 10 : i);
+  // How far board i stands off (e), shows (o) and lies on its sheet (k).
+  const board = (i, q) => {
+    if (q <= 0) {
+      const n = turn(i) * .024, k = out(seg(q + 1, n, n + .4));
+      return { e: .35 * (1 - k), o: clamp(k * 2.5), k: 0 };
+    }
+    if (q <= 1) {
+      // The drawers are pulled out first.
+      const n = .13 + (19 - BUILD.indexOf(i)) * .008;
+      return { e: i > 9 ? .35 * move(seg(q, .01, .15)) : 0, o: 1, k: move(seg(q, n, n + .32)) };
+    }
+    const n = .06 + BUILD.indexOf(i) * .016, r = q - 1, m = .06 + turn(i) * .016 + (i > 9 ? .24 : .16);
+    return { e: .35 * (1 - out(seg(r, m, m + (i > 9 ? .14 : .2)))), o: 1, k: 1 - move(seg(r, n, n + .26)) };
+  };
+
+  const sides = (i) => LIES[i].slice(3).map((a) => BOARDS[i][a + 3] - BOARDS[i][a]);
+  // Boards on their way are in front of those in place.
+  const layers = (q) => [...DRAW.filter((i) => !board(i, q).k), ...BUILD.filter((i) => board(i, q).k)];
+  const boardShape = (i, q) => {
+    const { e, o, k } = board(i, q), b = BOARDS[i], m = away[i];
+    if (o <= 0) return '';
+    const point = (a, h, c) => {
+      const p = camera((a ? b[3] : b[0]) + m[0] * e, (h ? b[4] : b[1]) + m[1] * e, (c ? b[5] : b[2]) + m[2] * e);
+      if (k <= 0) return at(p);
+      const t = onSheet(flat(i, [a, h, c]));
+      return at([mix(p[0], t[0], k), mix(p[1], t[1], k)]);
+    };
+    const face = (fill, ...c) => `<polygon points="${c.map((a) => point(...a)).join(' ')}" fill="${fill}"/>`;
+    const [x, y] = onSheet(flat(i, [.5, .5, .5]));
+    return `<g opacity="${o}" stroke="${INK}" stroke-width="${mix(1.5, .9, k)}" stroke-linejoin="round">`
+      + face('#fff', [0, 0, 0], [1, 0, 0], [1, 0, 1], [0, 0, 1])
+      + face('#f4f4f4', [0, 0, 0], [0, 0, 1], [0, 1, 1], [0, 1, 0])
+      + face(i == 5 ? '#f4f4f4' : '#fff', [0, 0, 0], [1, 0, 0], [1, 1, 0], [0, 1, 0]) + '</g>'
+      + (k > .9 && Math.min(...sides(i)) > 300 ? `<text x="${x}" y="${y + 4}" text-anchor="middle" font-size="11" fill="${INK}" opacity="${(k - .9) * 10}">A${i + 1}</text>` : '');
+  };
+
+  const cutShape = ([s, a, b, c, d, across, n], q) => {
+    // All sheets are cut at once, each in its own order.
+    const k = out(seg(q, .6 + n * .025, .66 + n * .025));
+    if (!k) return '';
+    const X = (u) => SHEETS[s] + u * S, Y = (u) => TOP + u * S;
+    const x = across ? X(a) + 6 : X(a), y = across ? Y(b) : Y(b) + 6;
+    return `<line x1="${X(a)}" y1="${Y(b)}" x2="${X(mix(a, c, k))}" y2="${Y(mix(b, d, k))}" stroke="${CUT}" stroke-width="1.5"/>`
+      + `<circle cx="${x}" cy="${y}" r="${5.2 * k}" fill="${INK}"/>`
+      + `<text x="${x}" y="${y + 2.6}" text-anchor="middle" font-size="7.4" fill="#fff" opacity="${k}">${n}</text>`;
+  };
+
+  const sizeShape = (from, to, dx, dy, text, k) => {
+    const p = camera(...from), z = camera(...to), m = [(p[0] + z[0]) / 2 + dx, (p[1] + z[1]) / 2 + dy];
+    const a = [mix(m[0], p[0] + dx, k), mix(m[1], p[1] + dy, k)], b = [mix(m[0], z[0] + dx, k), mix(m[1], z[1] + dy, k)];
+    return `<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="${INK}" stroke-width="1.4"/>`
+      + `<circle cx="${a[0]}" cy="${a[1]}" r="2.4"/><circle cx="${b[0]}" cy="${b[1]}" r="2.4"/>`
+      + `<rect x="${m[0] - 20}" y="${m[1] - 10}" width="40" height="20" rx="10"/>`
+      + `<text x="${m[0]}" y="${m[1] + 4.6}" text-anchor="middle" font-size="13" fill="#fff">${text}</text>`;
+  };
+
+  // The whole story as one number: -1 to 0 the piece takes shape, 0 to 1 it
+  // goes onto the sheets and is cut, 1 to 2 it is built and turns to wood.
+  const grain = document.querySelector('#grain rect');
+  const draw = (q) => {
+    const r = q - 1;
+    const sheets = q <= 0 ? 0 : q <= 1 ? seg(q, .02, .16) : 1 - seg(r, .1, .32);
+    const cuts = q <= .55 ? 0 : q <= 1 ? 1 : 1 - seg(r, 0, .07);
+    const sizes = q <= 0 ? out(seg(q + 1, .68, 1)) : 1 - seg(q, 0, .07);
+    const wood = move(seg(r, .72, .94)), line = 1 - seg(r, .9, .96);
+    let h = '';
+    if (sheets) h += `<g opacity="${sheets}">` + SHEETS.map((x, j) =>
+      `<rect x="${x}" y="${TOP}" width="${910 * S}" height="${1820 * S}" fill="#e4e2dd" stroke="${INK}" stroke-width="1.4"/>`
+      + `<text x="${x + 455 * S}" y="${TOP + 1820 * S + 19}" text-anchor="middle" font-size="12" fill="${INK}">厚さ${THICK[j]}mm</text>`).join('') + '</g>';
+    if (line) h += `<g opacity="${line}">` + layers(q).map((i) => boardShape(i, q)).join('') + '</g>';
+    if (cuts) h += `<g opacity="${cuts}">` + CUTS.map((c) => cutShape(c, q)).join('') + '</g>';
+    if (sizes) h += `<g opacity="${clamp(sizes * 2)}" fill="${INK}">`
+      + sizeShape([0, 800, 0], [1200, 800, 0], 5, 22, 1200, sizes)
+      + sizeShape([1200, 0, 0], [1200, 800, 0], 17, 2, 800, sizes)
+      + sizeShape([0, 0, 0], [0, 0, 380], -9, -14, 380, sizes) + '</g>';
+    $('lines').innerHTML = h;
+    $('wood').style.visibility = wood ? '' : 'hidden';
+    grain.setAttribute('width', 433 * wood);
+  };
+
+  const STARTS = [0, 2900, 7300], END = 10700;
+  const story = (t) => t < 1900 ? -1 + t / 1900 : t < 2900 ? 0 : t < 6500 ? (t - 2900) / 3600
+    : t < 7300 ? 1 : t < 10500 ? 1 + (t - 7300) / 3200 : 2;
+  const partOf = (t) => t < STARTS[1] ? 0 : t < STARTS[2] ? 1 : 2;
+  const parts = [...$('parts').children];
+  const ICONS = {
+    '止める': '<path d="M6 4h4v16H6zM14 4h4v16h-4z"/>',
+    '再生': '<path d="M7 4l13 8-13 8z"/>',
+    'もう一度見る': '<path d="M12 5V1.5L6.5 6.5 12 11.5V8a5.5 5.5 0 1 1-5.5 5.5h-3A8.5 8.5 0 1 0 12 5z"/>',
+  };
+  let t = END, playing = false, last = 0;
+
+  const show = () => {
+    const n = partOf(t), done = t >= 10350;
+    draw(story(t));
+    $('size').textContent = n == 1 ? '板4枚 / カット31回' : 'W1200 × D380 × H800';
+    $('size').classList.toggle('count', n == 1);
+    $('state').textContent = done ? '完成' : ['設計中', '木取り', '制作中'][n];
+    $('state').classList.toggle('done', done);
+    parts.forEach((b, i) => {
+      b.firstElementChild.style.setProperty('--k', seg(t, STARTS[i], STARTS[i + 1] ?? END));
+      i == n ? b.setAttribute('aria-current', 'step') : b.removeAttribute('aria-current');
+    });
+    const name = playing ? '止める' : t >= END ? 'もう一度見る' : '再生';
+    if ($('play').ariaLabel != name) {
+      $('play').setAttribute('aria-label', name);
+      $('play').innerHTML = `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">${ICONS[name]}</svg>`;
+    }
+  };
+  const frame = (now) => {
+    if (!playing) return;
+    t = Math.min(END, t + Math.min(40, now - last));
+    last = now;
+    if (t >= END) playing = false;
+    show();
+    requestAnimationFrame(frame);
+  };
+  const play = (from) => {
+    t = from;
+    if (!playing) {
+      playing = true;
+      last = performance.now();
+      requestAnimationFrame(frame);
+    }
+    show();
+  };
+
+  $('play').onclick = () => {
+    if (playing) { playing = false; show(); } else play(t >= END ? 0 : t);
+  };
+  // With less motion each part is a still picture of where it ends.
+  parts.forEach((b, i) => b.onclick = () => {
+    if (still.matches) { playing = false; t = [2899, 7299, END][i]; show(); } else play(STARTS[i]);
+  });
+  if (still.matches) $('play').hidden = true;
+  else {
+    t = 0;
+    const seen = new IntersectionObserver((all) => {
+      if (!all.some((e) => e.isIntersecting)) return;
+      seen.disconnect();
+      if (!playing && t == 0) play(0);
+    }, { threshold: .4 });
+    seen.observe($('story'));
+  }
+  show();
+}
+</script>
+</body>
 </html>
